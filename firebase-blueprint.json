@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Question": {
+      "title": "Question",
+      "description": "A question in the question bank.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string" },
+        "class": { "type": "string" },
+        "type": { "type": "string", "enum": ["mcq", "tf"] },
+        "question": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "correctAnswer": { "type": "string" },
+        "points": { "type": "number" }
+      },
+      "required": ["subject", "class", "type", "question", "correctAnswer"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "A student registered for the admission test.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "class": { "type": "string" },
+        "motherName": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "place": { "type": "string" },
+        "accessCode": { "type": "string" }
+      },
+      "required": ["name", "class", "contactNumber", "accessCode"]
+    },
+    "TestResult": {
+      "title": "TestResult",
+      "description": "The result of a student's admission test.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentClass": { "type": "string" },
+        "scorePerSubject": { "type": "object" },
+        "totalScore": { "type": "number" },
+        "answers": { "type": "object" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "totalScore", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/questions/{questionId}": {
+      "schema": "Question",
+      "description": "Collection of all questions."
+    },
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of all registered students."
+    },
+    "/testResults/{resultId}": {
+      "schema": "TestResult",
+      "description": "Collection of all test results."
+    }
+  }
+}
